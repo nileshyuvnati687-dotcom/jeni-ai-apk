@@ -25,6 +25,30 @@ jobs:
           pip install --upgrade pip "cython==0.29.36" virtualenv
           pip install --upgrade https://github.com/kivy/buildozer/archive/master.zip
 
+      - name: Setup Android SDK Build-Tools 34.0.0
+        run: |
+          mkdir -p ~/.buildozer/android/platform/android-sdk/cmdline-tools
+          cd ~/.buildozer/android/platform/android-sdk/cmdline-tools
+          wget -q https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -O tools.zip
+          unzip -q tools.zip
+          mv cmdline-tools latest
+          yes | latest/bin/sdkmanager --licenses || true
+          latest/bin/sdkmanager "platform-tools" "platforms;android-33" "build-tools;34.0.0"
+          mkdir -p ~/.buildozer/android/platform/android-sdk/tools/bin
+          cat << 'EOF' > ~/.buildozer/android/platform/android-sdk/tools/bin/sdkmanager
+          #!/bin/bash
+          ARGS=()
+          for arg in "$@"; do
+            if [[ "$arg" == build-tools* ]]; then
+              ARGS+=("build-tools;34.0.0")
+            else
+              ARGS+=("$arg")
+            fi
+          done
+          exec ~/.buildozer/android/platform/android-sdk/cmdline-tools/latest/bin/sdkmanager "${ARGS[@]}"
+          EOF
+          chmod +x ~/.buildozer/android/platform/android-sdk/tools/bin/sdkmanager
+
       - name: Build APK with Buildozer
         run: |
           yes | buildozer -v android debug
