@@ -5,7 +5,7 @@ package.domain = org.boss.ai
 source.dir = .
 source.include_exts = py,png,jpg,kv,atlas,json
 version = 1.0
-requirements = python3,kivy==2.3.0,requests,urllib3,chardet,idna,certifi,gtts,edge-tts,aiohttp,pyjnius,android
+requirements = python3,kivy==2.3.0,requests,urllib3,chardet,idna,certifi,gtts,click,pyjnius,android
 orientation = portrait
 fullscreen = 0
 
