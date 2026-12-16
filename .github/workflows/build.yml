@@ -22,18 +22,8 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config zlib1g-dev libncurses-dev libtinfo6 cmake libffi-dev libssl-dev
-          pip install --upgrade pip "buildozer>=1.5.0" "cython==0.29.36" virtualenv
-
-      - name: Setup Android SDK Build-Tools
-        run: |
-          mkdir -p ~/.buildozer/android/platform
-          cd ~/.buildozer/android/platform
-          wget -q https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -O cmdline-tools.zip
-          unzip -q cmdline-tools.zip
-          mkdir -p android-sdk/cmdline-tools/latest
-          mv cmdline-tools/* android-sdk/cmdline-tools/latest/ || true
-          yes | android-sdk/cmdline-tools/latest/bin/sdkmanager --licenses || true
-          android-sdk/cmdline-tools/latest/bin/sdkmanager "platform-tools" "platforms;android-33" "build-tools;34.0.0"
+          pip install --upgrade pip "cython==0.29.36" virtualenv
+          pip install --upgrade https://github.com/kivy/buildozer/archive/master.zip
 
       - name: Build APK with Buildozer
         run: |
